@@ -2,8 +2,7 @@ import logging
 import asyncio
 import re
 import os
-from datetime import datetime
-import pandas as pd
+from datetime import datetime, timedelta
 import aiohttp
 from typing import Optional
 from openpyxl import load_workbook
@@ -587,8 +586,8 @@ async def report_period_today(message: types.Message, state: FSMContext):
 async def report_period_7d(message: types.Message, state: FSMContext):
     now = datetime.now()
     date_to = now
-    date_from = now - pd.Timedelta(days=7)
-    await state.update_data(report_from=date_from.to_pydatetime().isoformat(), report_to=date_to.isoformat())
+    date_from = now - timedelta(days=7)
+    await state.update_data(report_from=date_from.isoformat(), report_to=date_to.isoformat())
     await message.answer("Выберите формат отчета:", reply_markup=get_reports_menu())
 
 
@@ -596,8 +595,8 @@ async def report_period_7d(message: types.Message, state: FSMContext):
 async def report_period_30d(message: types.Message, state: FSMContext):
     now = datetime.now()
     date_to = now
-    date_from = now - pd.Timedelta(days=30)
-    await state.update_data(report_from=date_from.to_pydatetime().isoformat(), report_to=date_to.isoformat())
+    date_from = now - timedelta(days=30)
+    await state.update_data(report_from=date_from.isoformat(), report_to=date_to.isoformat())
     await message.answer("Выберите формат отчета:", reply_markup=get_reports_menu())
 
 
